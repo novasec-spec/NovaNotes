@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../../../contexts/ThemeContext';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { useTasks } from './hooks/useTasks';
 import { TaskItem } from './components/TaskItem';
 import { TaskFilterComponent } from './components/TaskFilter';
@@ -62,27 +62,6 @@ const { taskId } = useLocalSearchParams();
 
   const filteredTasks = getFilteredTasks(filter);
   const stats = getStats();
-
-const handleShare = async (taskId: string, userIds: string[]) => {
-  try {
-    const { data, error } = await supabase
-      .from('shared_tasks')
-      .insert(
-        userIds.map(userId => ({
-          task_id: taskId,
-          shared_by: currentUserId,
-          shared_with: userId,
-          permissions: 'edit',
-        }))
-      );
-
-    if (error) throw error;
-    Alert.alert('✅ Shared!', `Task shared with ${userIds.length} user(s)`);
-  } catch (error) {
-    console.error('Error sharing task:', error);
-    Alert.alert('❌ Error', 'Could not share task');
-  }
-};
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background, paddingTop: insets.top }]}>

@@ -10,7 +10,7 @@ import {
   Linking,
   Dimensions,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 const PINK = '#FF6B9D';
@@ -125,13 +125,13 @@ const handleSecretTap = () => {
               </View>
               <Text style={styles.devName}>Your Man</Text>
               <View style={styles.quoteBox}>
-                <Icon name="quote" size={20} color={PINK} style={styles.quoteIcon} />
+                <Icon name="chatbubble-ellipses-outline" size={20} color={PINK} style={styles.quoteIcon} />
                 <Text style={styles.devMessage}>
                   "You inspire me to learn, create, and love harder every day. 
                   This app is my digital love letter to you — a place where our 
                   memories live forever and our love grows stronger with each update."
                 </Text>
-                <Icon name="quote" size={20} color={PINK} style={styles.quoteIconRight} />
+                <Icon name="chatbubble-ellipses-outline" size={20} color={PINK} style={styles.quoteIconRight} />
               </View>
             </View>
 

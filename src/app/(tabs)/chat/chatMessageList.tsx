@@ -7,7 +7,7 @@ import {
   View, Text, TouchableOpacity, FlatList, ActivityIndicator,
   RefreshControl, StyleSheet,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Swipeable } from 'react-native-gesture-handler';
 import { ChatAvatar, DateSep, BubbleContent } from './chatWidgets';

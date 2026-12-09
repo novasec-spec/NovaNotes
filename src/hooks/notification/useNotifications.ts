@@ -22,7 +22,7 @@ export function useNotifications() {
 
     if (!screen) {
       // Default fallback
-      router.push('/notifications' as any);
+      router.push('/notification' as any);
       return;
     }
 
@@ -47,7 +47,7 @@ export function useNotifications() {
     } catch (error) {
       console.error('❌ Navigation error:', error);
       // Fallback to notifications screen
-      router.push('/notifications' as any);
+      router.push('/notification' as any);
     }
   };
 
@@ -106,7 +106,7 @@ export function useNotifications() {
 
         // Track open
         if (data?.notificationId) {
-          await notificationService.trackOpen(data.notificationId);
+          await notificationService.trackOpen(data.notificationId as string, user.id);
         }
 
         // ✅ NAVIGATE

@@ -109,7 +109,7 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetError, errorC
 
   const handleGoHome = () => {
     try {
-      router.replace('/(tabs)/index');
+      router.replace('/');
     } catch {
       resetError();
     }

@@ -108,6 +108,8 @@ export interface TaskTemplate {
 }
 
 export type TaskFilter = 'all' | 'active' | 'completed' | 'overdue' | 'today' | 'upcoming' | 'assigned_to_me';
+/** Alias kept for existing imports. */
+export type TaskFilterType = TaskFilter;
 export type TaskPriority = 'low' | 'medium' | 'high' | 'critical';
 export type SortOption = 'dueDate' | 'priority' | 'createdAt' | 'title' | 'progress';
 

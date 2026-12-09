@@ -50,13 +50,13 @@ import {
   FlatList,
   Dimensions,
   Linking,
-  Clipboard,
   RefreshControl,
 } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import { supabase } from '../../../config/supabase';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { User } from './types';
@@ -547,8 +547,7 @@ export default function ChatSettings({
         .from('messages')
         .select('id, image_url, video_url, audio_url, file_url, created_at')
         .eq('chat_id', chatId)
-        .not('image_url', 'is', null)
-        .or('video_url.not.is.null', 'audio_url.not.is.null', 'file_url.not.is.null')
+        .or('image_url.not.is.null,video_url.not.is.null,audio_url.not.is.null,file_url.not.is.null')
         .order('created_at', { ascending: false })
         .limit(100);
 

@@ -2,9 +2,8 @@
 import React, { useState, useContext, useRef, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated, Dimensions, Platform } from 'react-native';
 import { Tabs, useRouter } from 'expo-router';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppContext } from '../_layout';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../config/supabase';
@@ -212,7 +211,7 @@ useEffect(() => {
       {currentUserId && (
         <NotificationBanner
           currentUserId={currentUserId}
-          onOpenChat={(chatId) => router.push(`/chat/${chatId}` as any)}
+          onOpenChat={(_chatId, data) => router.push({ pathname: '/chat', params: { openUserId: data.senderId } })}
         />
       )}
 

@@ -9,8 +9,8 @@ import {
   Image,
   Alert,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import { Note } from '../types';
 import { NOTE_THEMES, MOOD_OPTIONS, STICKER_OPTIONS, WHITE, DANGER, WARNING, TEXT_MID } from '../utils/constants';
 import { smartDate, getReadTime } from '../utils/helpers';
@@ -95,9 +95,6 @@ export function NoteCard({
         </View>
       )}
 
-
-
-// src/components/NoteCard.tsx
 
 // Add reminder indicator in the card
 {/* Reminder Badge */}

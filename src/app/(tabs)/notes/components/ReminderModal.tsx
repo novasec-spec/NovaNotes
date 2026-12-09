@@ -9,7 +9,7 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { PINK, TEXT_SOFT, WHITE, REMINDER_OPTIONS } from '../utils/constants';
 
 // ReminderModal.tsx - Add noteId prop
@@ -55,30 +55,6 @@ export function ReminderModal({
       onClose();
     }
   };
-// src/components/ReminderModal.tsx
-
-// Add notification sending when reminder is set
-const handleSchedule = async (minutes: number) => {
-  // If minutes is 0, show custom time picker
-  if (minutes === 0) {
-    setShowCustomTime(true);
-    return;
-  }
-
-  // Schedule notification via useNotes hook
-  if (onSchedule) {
-    const reminder = await onSchedule(minutes);
-    if (reminder) {
-      Alert.alert(
-        '✅ Reminder Set!',
-        `You'll be reminded in ${minutes} minutes`,
-        [{ text: 'OK' }]
-      );
-    }
-  }
-  onClose();
-};
-
   const toggleDay = (dayIndex: number) => {
     if (selectedDays.includes(dayIndex)) {
       setSelectedDays(selectedDays.filter(d => d !== dayIndex));
@@ -115,6 +91,7 @@ const handleSchedule = async (minutes: number) => {
    
              {REMINDER_OPTIONS.map(opt => (
 <TouchableOpacity
+    key={`${opt.minutes}-${opt.label}`}
     onPress={() => {
       if (opt.minutes === 0) {
         setShowRecurring(true);

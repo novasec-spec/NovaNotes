@@ -8,8 +8,8 @@ import {
   View, Text, TouchableOpacity, Image, ActivityIndicator, StyleSheet,
   Animated, Dimensions, Modal, Pressable, Linking,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import { Audio } from 'expo-av';
 import {
   PINK, WHITE, SUCCESS, REACTIONS, ChatMessage, User,

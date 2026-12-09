@@ -2,7 +2,7 @@
 // Mount this ONCE near your app root (e.g. in your root layout, above the
 // navigator/stack) so it can show on top of any screen:
 //
-//   <NotificationBanner currentUserId={user.id} onOpenChat={(chatId) => router.push(`/chat/${chatId}`)} />
+//   <NotificationBanner currentUserId={user.id} onOpenChat={(_chatId, data) => router.push({ pathname: '/chat', params: { openUserId: data.senderId } })} />
 //
 // It listens to InAppNotificationEmitter (see notifications.ts) for incoming
 // chat notifications while the app is foregrounded, and renders an iOS-style
@@ -22,7 +22,7 @@ import {
   Keyboard,
   ActivityIndicator,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../../contexts/ThemeContext';

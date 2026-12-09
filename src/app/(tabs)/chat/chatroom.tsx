@@ -8,8 +8,9 @@ import React, {
 } from 'react';
 import {
   FlatList, KeyboardAvoidingView, Platform,
-  StatusBar, Clipboard,
+  StatusBar,
 } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 import { supabase } from '../../../config/supabase';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
@@ -20,7 +21,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { sendChatNotification, registerPushToken } from './notification';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import ChatSettings from './ChatSettings';
-import { useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
   
 import { ChatMessage, User, msgReducer, uploadToStorage, TYPING_TIMEOUT_MS, 
@@ -52,8 +53,19 @@ interface Props {
   onBack: () => void;
 }
 
-export default function ChatRoom({ user, otherUser, onBack }: Props) {
- const { otherUserId } = useLocalSearchParams();
+// When /chat/chatroom is opened as a route (e.g. from a notification tap) it
+// receives no props. Hand off to the chat tab, which loads both users and
+// renders the room, instead of crashing on `otherUser.online`.
+export default function ChatRoom(props: Partial<Props>) {
+  const { otherUserId, userId } = useLocalSearchParams<{ otherUserId?: string; userId?: string }>();
+  if (!props.user || !props.otherUser || !props.onBack) {
+    const openUserId = otherUserId || userId;
+    return <Redirect href={openUserId ? { pathname: '/chat', params: { openUserId } } : '/chat'} />;
+  }
+  return <ChatRoomView {...(props as Props)} />;
+}
+
+function ChatRoomView({ user, otherUser, onBack }: Props) {
   const { colors, isDarkMode } = useTheme();
   const insets = useSafeAreaInsets();
   // ── State ──────────────────────────────────────────────────────────────────
@@ -972,16 +984,6 @@ const handleInput = useCallback((text: string) => {
 
   // ── Network status: drives the offline banner and auto-flushes the
   //    outbox the moment we're back online ─────────────────────────────
-  useEffect(() => {
-    if (otherUserId) {
-      console.log('Open chat with:', otherUserId);
-
-      // Example:
-      // fetch user details
-      // load messages
-      // setOtherUser(...)
-    }
-  }, [otherUserId]);
  
 
  useEffect(() => {

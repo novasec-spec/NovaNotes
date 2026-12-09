@@ -21,7 +21,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { router } from 'expo-router';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../../../contexts/ThemeContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';

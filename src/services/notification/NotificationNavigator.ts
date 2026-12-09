@@ -56,7 +56,7 @@ export interface ResolvedRoute {
 }
 
 /** Guaranteed-safe screen to land on when nothing else can be resolved. */
-const FALLBACK_ROUTE = { pathname: '/index', isSpecific: false };
+const FALLBACK_ROUTE = { pathname: '/', isSpecific: false };
 
 /** Absolute last resort if even the fallback route fails to push. */
 const ROOT_ROUTE = '/';
@@ -86,19 +86,19 @@ const toChat: RouteResolver = (data) => {
 const toTask: RouteResolver = (data) =>
   data.taskId
     ? {
-        pathname: '/index/task',
+        pathname: '/task',
         params: { taskId: data.taskId },
         isSpecific: true,
       }
     : {
-        pathname: '/index/task',
+        pathname: '/task',
         isSpecific: false,
       };
 
 const toReminder: RouteResolver = (data) =>
   data.reminderId
-    ? { pathname: '/index/task', params: { taskId: data.taskId }, isSpecific: true }
-    : { pathname: '/index/task', isSpecific: false };
+    ? { pathname: '/task', params: { taskId: data.taskId }, isSpecific: true }
+    : { pathname: '/task', isSpecific: false };
 
 const toNotes: RouteResolver = (data) =>
   data.noteId
@@ -118,10 +118,10 @@ const toMedia: RouteResolver = () => ({
   isSpecific: false,
 });
 
-const toHome: RouteResolver = () => ({ pathname: '/index', isSpecific: false });
+const toHome: RouteResolver = () => ({ pathname: '/', isSpecific: false });
 
 const toDevotional: RouteResolver = () => ({
-  pathname: '/index',
+  pathname: '/',
   params: { card: 'devotional' },
   isSpecific: false,
 });
@@ -138,7 +138,7 @@ const toCallSummary: RouteResolver = (data) => {
     : FALLBACK_ROUTE;
 };
 
-const toNotificationCenter: RouteResolver = () => ({ pathname: '/index/notification', isSpecific: false });
+const toNotificationCenter: RouteResolver = () => ({ pathname: '/notification', isSpecific: false });
 
 /**
  * Every value from your `notifications_type_check` DB constraint gets a

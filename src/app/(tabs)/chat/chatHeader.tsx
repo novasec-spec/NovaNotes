@@ -18,7 +18,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React from 'react';
 import { Alert, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ChatAvatar, TypingDots } from './chatWidgets';
 import { GRADIENT, WHITE, SUCCESS, User, fmtTime, haptic } from './chatShared';

@@ -47,8 +47,8 @@ import * as Clipboard from 'expo-clipboard'; // ✅ FIX: react-native's Clipboar
 import * as Haptics from 'expo-haptics';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '../../../contexts/ThemeContext';
 import MoodTracker, { ALL_MOODS } from '../../../components/MoodTracker';
 import { notificationService } from '../../../services/notificationservice';

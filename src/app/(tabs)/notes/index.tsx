@@ -16,8 +16,8 @@ import {
   ScrollView,
   Modal,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -142,7 +142,8 @@ const { noteId } = useLocalSearchParams();
 
     Notifications.setNotificationHandler({
       handleNotification: async () => ({
-        shouldShowAlert: true,
+        shouldShowBanner: true,
+        shouldShowList: true,
         shouldPlaySound: true,
         shouldSetBadge: false,
       }),
@@ -321,7 +322,7 @@ const { noteId } = useLocalSearchParams();
           <Text style={[styles.headerSub, { color: colors.text }]}>
             {activeNotes.length} note{activeNotes.length !== 1 ? 's' : ''}
             {favCount > 0 ? `  •  ${favCount} ❤️` : ''}
-            {streak?.currentStreak > 0 ? `  •  🔥 ${streak.currentStreak} day streak` : ''}
+            {(streak?.currentStreak ?? 0) > 0 ? `  •  🔥 ${streak?.currentStreak} day streak` : ''}
           </Text>
         </View>
 

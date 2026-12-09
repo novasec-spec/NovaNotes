@@ -12,8 +12,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../../contexts/ThemeContext';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useNavigation } from 'expo-router';
 import { BIBLE_VERSES } from './bible-verse';
@@ -36,6 +36,7 @@ export default function FaithScreen() {
   const [sermonCount, setSermonCount] = useState(0);
   const [praiseCount, setPraiseCount] = useState(0);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [isNotificationReady, setIsNotificationReady] = useState(false);
   const [activeTab, setActiveTab] = useState<'home' | 'bible' | 'prayer' | 'sermon' | 'praise'>('home');
 
   // ✅ FIXED: Get the service instance
@@ -67,6 +68,11 @@ useEffect(() => {
     };
     initNotificationService();
   }, []);
+
+  // Refresh the badge once the notification service has finished initializing.
+  useEffect(() => {
+    if (isNotificationReady) loadUnreadCount();
+  }, [isNotificationReady]);
   
 useEffect(() => {
     loadData();
@@ -186,9 +192,9 @@ useEffect(() => {
               <Icon name="share-outline" size={18} color="#8B5CF6" />
             </TouchableOpacity>
           </View>
-          <View style={[styles.verseCategory, { backgroundColor: getCategoryColor(todaysVerse.category) + '20' }]}>
-            <Text style={[styles.verseCategoryText, { color: getCategoryColor(todaysVerse.category) }]}>
-              {todaysVerse.category.charAt(0).toUpperCase() + todaysVerse.category.slice(1)}
+          <View style={[styles.verseCategory, { backgroundColor: getCategoryColor(todaysVerse.category ?? '') + '20' }]}>
+            <Text style={[styles.verseCategoryText, { color: getCategoryColor(todaysVerse.category ?? '') }]}>
+              {(todaysVerse.category ?? '').charAt(0).toUpperCase() + (todaysVerse.category ?? '').slice(1)}
             </Text>
           </View>
         </View>

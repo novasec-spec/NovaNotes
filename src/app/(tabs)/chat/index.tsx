@@ -10,11 +10,11 @@ import {
   StatusBar,
   Animated,
 } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme } from '../../../contexts/ThemeContext';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import ChatList from './chatlist';
 import ChatRoom from './chatroom';
 import { User } from './types';
@@ -25,6 +25,7 @@ import { signOut } from './authGuard';
 
 export default function ChatScreen() {
   const { colors, isDarkMode } = useTheme();
+  const { openUserId } = useLocalSearchParams<{ openUserId?: string }>();
   const [user, setUser] = useState<User | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
@@ -37,7 +38,6 @@ export default function ChatScreen() {
 
   useEffect(() => {
     initializeChat();
-    setupNotificationListeners();
     loadUnreadCount();
 
     // Subscribe to new messages for real-time badge update
@@ -67,16 +67,38 @@ export default function ChatScreen() {
     await setupNotifications();
   };
 
-  const setupNotificationListeners = () => {
-    const cleanup = addNotificationListeners((data) => {
-      console.log('📨 Notification tapped:', data);
-      if (data.senderId) {
-        // Navigate to chat with that user
-        // You can implement navigation here
-      }
+  // Chat notification listeners need the signed-in user's id (used to send
+  // quick replies), so register them once the user is known and clean up
+  // when the user changes or the screen unmounts.
+  const openChatWithUser = async (otherUserId: string) => {
+    try {
+      const { data: other, error } = await supabase
+        .from('users')
+        .select('*')
+        .eq('id', otherUserId)
+        .single();
+      if (error) throw error;
+      if (other) setSelectedUser(other as User);
+    } catch (e) {
+      console.error('Could not open chat:', e);
+    }
+  };
+
+  useEffect(() => {
+    if (!user?.id) return;
+    const cleanup = addNotificationListeners(user.id, (data) => {
+      if (data?.senderId) openChatWithUser(data.senderId);
     });
     return cleanup;
-  };
+  }, [user?.id]);
+
+  // Deep links / notification taps arrive as /chat?openUserId=<id>
+  useEffect(() => {
+    if (!user?.id || !openUserId || typeof openUserId !== 'string') return;
+    if (openUserId === user.id) return;
+    openChatWithUser(openUserId);
+    router.setParams({ openUserId: undefined });
+  }, [user?.id, openUserId]);
 
   const loadUnreadCount = async () => {
     try {
@@ -167,7 +189,7 @@ export default function ChatScreen() {
             setIsAuthenticated(false);
             setSelectedUser(null);
             setUnreadCount(0);
-            router.replace('/welcome');
+            router.replace('/chat/welcome');
           },
         },
       ]
@@ -263,14 +285,6 @@ export default function ChatScreen() {
             )}
           </TouchableOpacity>
 
-          {/* ─── New Chat Button ─── */}
-          <TouchableOpacity
-            style={[styles.iconButton, { backgroundColor: isDarkMode ? '#1A1A2E' : '#F5F3F7' }]}
-            onPress={() => router.push('/rn')}
-            activeOpacity={0.7}
-          >
-            <Icon name="add-circle-outline" size={22} color={colors.text} />
-          </TouchableOpacity>
            <TouchableOpacity
             style={[styles.iconButton, { backgroundColor: isDarkMode ? '#1A1A2E' : '#F5F3F7' }]}
             onPress={navigateToCalls}

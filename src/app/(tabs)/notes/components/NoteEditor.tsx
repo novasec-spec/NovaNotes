@@ -21,9 +21,9 @@ import {
   TouchableWithoutFeedback,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import * as Location from 'expo-location';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import * as ImagePicker from 'expo-image-picker';
 import { Note, NOTE_TEMPLATES, VoiceNote } from '../types';
 import { 

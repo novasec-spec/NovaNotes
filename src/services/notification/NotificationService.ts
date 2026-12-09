@@ -764,9 +764,9 @@ export class NotificationService {
           sound: shouldSound,
           badge: await this.getUnreadCount(notification.user_id),
           priority: notification.priority === 'high' ? 'high' : 'default',
-          channelId,
         },
-        trigger: null,
+        // Android channel is selected via the trigger (content.channelId is ignored).
+        trigger: Platform.OS === 'android' && channelId ? { channelId } : null,
       });
     } catch (error) {
       console.error('Failed to show local notification:', error);

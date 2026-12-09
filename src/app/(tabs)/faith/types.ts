@@ -2,8 +2,14 @@
 export interface BibleVerse {
   reference: string;
   text: string;
-  translation: string;
-  verses: Array<{ verse: number; text: string }>;
+  // From the Bible API
+  translation?: string;
+  verses?: Array<{ verse: number; text: string }>;
+  // From the built-in daily verse list (bible-verse.tsx)
+  id?: string;
+  version?: string;
+  category?: string;
+  date?: string;
 }
 
 export interface PrayerRequest {

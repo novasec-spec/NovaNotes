@@ -131,66 +131,6 @@ export default function NotificationScreen() {
     return deduped;
   }, []);
 
-  // ─── LOAD NOTIFICATIONS ─────────────────────────────
-
-  const loadNotifications = useCallback(async () => {
-    if (!user?.id) return;
-
-    // If we already have something on screen (from cache or a previous
-    // load), don't blank it out with the full spinner while we silently
-    // refresh — only show the spinner for a genuine first load.
-    const hasExistingData = notifications.length > 0;
-
-    try {
-      if (!hasExistingData) setLoading(true);
-      const data = await getAll(user.id);
-      const deduped = deduplicateAndSet(data);
-      applyFilters(deduped, selectedFilter, searchQuery);
-      setShowingStaleCache(false);
-      await writeCache(notificationsCacheKey(user.id), deduped);
-    } catch (error) {
-      console.error('Error loading notifications:', error);
-      if (hasExistingData) {
-        // We have something to show (cache or prior state) — don't
-        // interrupt with a blocking alert, just flag it as possibly stale.
-        setShowingStaleCache(true);
-      } else {
-        Alert.alert('Error', 'Failed to load notifications');
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [user?.id, getAll, selectedFilter, searchQuery, deduplicateAndSet, notifications.length]);
-
-  // ─── CACHE-FIRST HYDRATION (instant perceived load) ─
-  // Runs once per user on mount: shows the last-known list immediately
-  // (no spinner, no blank screen) while loadNotifications() above still
-  // runs right after to get the freshest data from the network.
-  const hydratedForUserRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!user?.id || hydratedForUserRef.current === user.id) return;
-    hydratedForUserRef.current = user.id;
-
-    (async () => {
-      const cached = await readCache<AppNotification[]>(notificationsCacheKey(user.id));
-      if (cached?.data?.length) {
-        const deduped = deduplicateAndSet(cached.data);
-        applyFilters(deduped, selectedFilter, searchQuery);
-        setLoading(false);
-      }
-    })();
-  }, [user?.id, deduplicateAndSet, applyFilters, selectedFilter, searchQuery]);
-
-  // ─── KEEP CACHE IN SYNC WITH EVERY STATE CHANGE ─────
-  // Realtime inserts, mark-as-read, deletes, bulk actions — all of these
-  // funnel through setNotifications, so persisting here (rather than at
-  // each call site) keeps the cache correct everywhere for free.
-  useEffect(() => {
-    if (!user?.id) return;
-    writeCache(notificationsCacheKey(user.id), notifications).catch(() => {});
-  }, [notifications, user?.id]);
-
   // ─── APPLY FILTERS ──────────────────────────────────
 
   const applyFilters = useCallback((
@@ -231,6 +171,66 @@ export default function NotificationScreen() {
 
     setFilteredNotifications(filtered);
   }, [sortOrder]);
+
+  // ─── LOAD NOTIFICATIONS ─────────────────────────────
+
+  const loadNotifications = useCallback(async () => {
+    if (!user?.id) return;
+
+    // If we already have something on screen (from cache or a previous
+    // load), don't blank it out with the full spinner while we silently
+    // refresh — only show the spinner for a genuine first load.
+    const hasExistingData = notifications.length > 0;
+
+    try {
+      if (!hasExistingData) setLoading(true);
+      const data = await getAll(user.id);
+      const deduped = deduplicateAndSet(data);
+      applyFilters(deduped, selectedFilter, searchQuery);
+      setShowingStaleCache(false);
+      await writeCache(notificationsCacheKey(user.id), deduped);
+    } catch (error) {
+      console.error('Error loading notifications:', error);
+      if (hasExistingData) {
+        // We have something to show (cache or prior state) — don't
+        // interrupt with a blocking alert, just flag it as possibly stale.
+        setShowingStaleCache(true);
+      } else {
+        Alert.alert('Error', 'Failed to load notifications');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [user?.id, getAll, selectedFilter, searchQuery, deduplicateAndSet, applyFilters, notifications.length]);
+
+  // ─── CACHE-FIRST HYDRATION (instant perceived load) ─
+  // Runs once per user on mount: shows the last-known list immediately
+  // (no spinner, no blank screen) while loadNotifications() above still
+  // runs right after to get the freshest data from the network.
+  const hydratedForUserRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!user?.id || hydratedForUserRef.current === user.id) return;
+    hydratedForUserRef.current = user.id;
+
+    (async () => {
+      const cached = await readCache<AppNotification[]>(notificationsCacheKey(user.id));
+      if (cached?.data?.length) {
+        const deduped = deduplicateAndSet(cached.data);
+        applyFilters(deduped, selectedFilter, searchQuery);
+        setLoading(false);
+      }
+    })();
+  }, [user?.id, deduplicateAndSet, applyFilters, selectedFilter, searchQuery]);
+
+  // ─── KEEP CACHE IN SYNC WITH EVERY STATE CHANGE ─────
+  // Realtime inserts, mark-as-read, deletes, bulk actions — all of these
+  // funnel through setNotifications, so persisting here (rather than at
+  // each call site) keeps the cache correct everywhere for free.
+  useEffect(() => {
+    if (!user?.id) return;
+    writeCache(notificationsCacheKey(user.id), notifications).catch(() => {});
+  }, [notifications, user?.id]);
 
   // ─── REAL-TIME SUBSCRIPTION ─────────────────────────
 

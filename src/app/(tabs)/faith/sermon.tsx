@@ -14,8 +14,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../../contexts/ThemeContext';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FaithApiService } from './services/faithApi';
@@ -441,7 +441,6 @@ const styles = StyleSheet.create({
 
   // Takeaways
   takeawaysContainer: { marginVertical: 8 },
-  takeawaysLabel: { fontSize: 12, fontWeight: '600', marginBottom: 4 },
   takeawayItem: { flexDirection: 'row', gap: 8, paddingVertical: 2 },
   takeawayBullet: { fontSize: 14, fontWeight: '700' },
   takeawayText: { fontSize: 13, flex: 1 },

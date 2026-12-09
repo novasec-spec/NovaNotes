@@ -1,8 +1,8 @@
 // components/NoteReadView.tsx
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, ImageBackground, Platform } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MCIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NOTE_THEMES, MOOD_OPTIONS, STICKER_OPTIONS, WHITE, TEXT_MID } from '../utils/constants';
 import { smartDate, wordCount } from '../utils/helpers';

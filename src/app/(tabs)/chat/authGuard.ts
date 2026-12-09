@@ -57,6 +57,6 @@ export async function requireAuth(redirectTo?: string): Promise<boolean> {
   if (authed) return true;
 
   const target = redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : '';
-  router.push(`/welcome${target}` as any);
+  router.push(`/chat/welcome${target}` as any);
   return false;
 }

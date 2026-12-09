@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, FlatList } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import ReAnimated, { FadeIn, FadeOut, SlideInRight, SlideOutLeft, ZoomIn, ZoomOut } from 'react-native-reanimated';
 import { ChatMessage, GRADIENT, PINK, WHITE, DANGER, ORANGE, fmtTime } from './chatShared';

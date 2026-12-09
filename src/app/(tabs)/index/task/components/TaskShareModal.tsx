@@ -12,7 +12,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { Task } from '../types/task.types';
 import { ShareService } from '../services/shareService';
 

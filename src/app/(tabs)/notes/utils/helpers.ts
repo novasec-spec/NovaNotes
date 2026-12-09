@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
 import { STORAGE_KEYS, MOOD_OPTIONS } from './constants';
-import { Note, NoteStats, StreakData, WeatherData, Migration } from '../types';
+import { Note, NoteStats, StreakData, WeatherData, Migration, LocationData } from '../types';
 
 export function smartDate(dateStr: string): string {
   const d = new Date(dateStr);

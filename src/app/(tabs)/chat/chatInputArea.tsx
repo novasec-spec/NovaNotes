@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import ReAnimated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { ChatAvatar, TypingDots } from './chatWidgets';

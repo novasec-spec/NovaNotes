@@ -16,7 +16,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Platform, Alert } from 'react
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../../contexts/ThemeContext'; // ⚠️ adjust relative path to match this file's actual location

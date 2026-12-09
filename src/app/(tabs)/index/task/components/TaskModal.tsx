@@ -11,7 +11,7 @@ import {
   Platform,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { Task, TaskCreateDTO, TaskPriority, TaskList, Project } from '../types/task.types';
 import { PRIORITY_COLORS, DEFAULT_TAGS, REMINDER_TIMES } from '../constants/taskConstants';
 

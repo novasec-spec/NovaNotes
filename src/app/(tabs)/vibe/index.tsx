@@ -906,7 +906,7 @@ export default function VibeScreen() {
           <FadeSection delay={200}>
             <View style={[styles.quotesSection, { backgroundColor: colors.card ?? WHITE }]}>
               <View style={styles.quotesHeader}>
-                <Ionicons name="quote" size={18} color={PINK} />
+                <Ionicons name="chatbubble-ellipses-outline" size={18} color={PINK} />
                 <Text style={[styles.quotesTitle, { color: colors.text ?? DARK }]}>
                   Quotes for your {todayMood.mood} mood
                 </Text>

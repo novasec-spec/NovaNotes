@@ -27,8 +27,8 @@ import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { supabase } from '../../../config/supabase';
-import Icon from 'react-native-vector-icons/Ionicons';
-import FA5Icon from 'react-native-vector-icons/FontAwesome5';
+import Icon from '@expo/vector-icons/Ionicons';
+import FA5Icon from '@expo/vector-icons/FontAwesome5';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { User, Chat } from './types';
@@ -64,6 +64,11 @@ interface ChatWithMetadata extends Chat {
 }
 
 type FilterMode = 'all' | 'unread' | 'archived';
+
+interface Props {
+  user: User;
+  onSelectUser?: (user: User) => void;
+}
 type PresenceStatus = 'online' | 'offline' | 'away' | 'busy';
 
 // ── Reducer ──────────────────────────────────────────────────────────────────
@@ -1268,6 +1273,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  filterChipActive: { elevation: 2 },
   filterChipText: { fontSize: 13, fontWeight: '600' },
 
   // Offline

@@ -67,8 +67,15 @@ export function useDeepLinkNavigation() {
     } as any);
   };
 
-  // Navigate to chat
-  const navigateToCall = (userId: string, message?: string) => {
+  // Navigate to the incoming-call screen
+  const navigateToCall = (data: {
+    callId?: string;
+    callerId?: string;
+    callerName?: string;
+    callerAvatar?: string;
+    roomName?: string;
+    callType?: string;
+  }) => {
     router.push({
       pathname: '/IncomingCallScreen',
        params: {
@@ -86,7 +93,7 @@ export function useDeepLinkNavigation() {
   // Navigate to notifications
   const navigateToNotifications = (filter?: string) => {
     router.push({
-      pathname: '/index/notification',
+      pathname: '/notification',
       params: { filter },
     } as any);
   };

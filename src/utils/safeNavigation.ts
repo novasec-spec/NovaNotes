@@ -8,7 +8,7 @@ export const VALID_ROUTES = {
   AUDIO_CALL: '/AudioCallScreen',
   VIDEO_CALL: '/VideoCallScreen',
   AUTH: '/(tabs)/chat/auth',
-  HOME: '/(tabs)/index',
+  HOME: '/',
   NOTES: '/(tabs)/notes',
 } as const;
 

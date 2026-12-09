@@ -1,7 +1,7 @@
 // components/VoicePlayer.tsx
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@expo/vector-icons/Ionicons';
 import { Audio } from 'expo-av';
 import { VoiceNote } from '../types';
 import { formatDuration } from '../utils/helpers';

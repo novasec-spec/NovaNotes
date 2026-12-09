@@ -18,7 +18,6 @@ import { useIncomingCallListener } from '../hooks/useIncomingCallListener';
 import { NotificationHandler } from '../services/NotificationHandler';
 import CallService from '../services/CallService'; // default import — no curly braces
 import { markNavigationReady } from '../utils/navigation';
-import * as Linking from 'expo-linking';
 import { ThemedAlertProvider } from 'rn-themed-alert';
 
 const WHITE = '#FFFFFF';
@@ -106,7 +105,7 @@ useEffect(() => {
 useEffect(() => {
   const timer = setTimeout(() => {
     checkForUpdates();
-  }, 10); // wait 10 seconds after launch
+  }, 10000); // wait 10 seconds after launch
 
   return () => clearTimeout(timer);
 }, []);
@@ -128,50 +127,9 @@ useEffect(() => {
     }
   }, [user?.id]);
 
-useEffect(() => {
-    // Check if app was opened via shortcut
-    const handleDeepLink = (url) => {
-      if (!url) return;
-
-      const { path, queryParams } = Linking.parse(url);
-
-      switch (path) {
-        case 'notes':
-          openNewNoteScreen();
-          break;
-        case 'notes':
-          startRecording();
-          break;
-        case 'chat/settings':
-          shareApp();
-          break;
-      }
-    };
-
-    // App was closed, then opened via shortcut
-    Linking.getInitialURL().then(handleDeepLink);
-
-    // App was already running
-    const subscription = Linking.addEventListener('url', (event) => {
-      handleDeepLink(event.url);
-    });
-
-    return () => subscription.remove();
-  }, []);
-useEffect(() => {
-    // Handle quick tile click when app is closed/killed
-    Linking.getInitialURL().then((url) => {
-      if (url && url.includes('quick-note')) {
-        openNewNoteModal();
-      }
-    });                                                                                 
-    // Handle quick tile click when app is already open
-    const subscription = Linking.addEventListener('url', (event) => {                         if (event.url.includes('quick-note')) {                                                   openNewNoteModal();
-      }
-    });
-
-    return () => subscription.remove();
-  }, []);
+// Shortcut / quick-tile deep links (novanote://notes, novanote://quick-note, ...)
+// are resolved by expo-router itself; unknown paths are rewritten in
+// src/app/+native-intent.tsx so they never land on the "unmatched route" screen.
 
   return (
 <ThemedAlertProvider>

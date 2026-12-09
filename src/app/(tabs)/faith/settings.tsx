@@ -11,8 +11,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../../contexts/ThemeContext';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
 import FaithNotificationService from './services/notificationService';
 // src/app/(tabs)/faith/settings.tsx - Add missing import
@@ -117,7 +117,7 @@ export default function FaithSettingsScreen() {
 
           <View style={[styles.settingItem, { borderBottomColor: colors.border }]}>
             <View style={styles.settingInfo}>
-              <MaterialCommunityIcons name="bible" size={22} color="#8B5CF6" />
+              <MaterialCommunityIcons name="book-cross" size={22} color="#8B5CF6" />
               <Text style={[styles.settingLabel, { color: colors.text }]}>Verse of the Day</Text>
             </View>
             <Switch

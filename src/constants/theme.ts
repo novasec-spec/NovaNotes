@@ -10,6 +10,9 @@ export const Colors = {
     primary: '#FF6B9D',    // Your original PINK (Signature color!)
     border: '#FFE4EE',     // Your original borderTopColor
     accent: '#F59E0B',     // Your secret dot color
+    muted: '#8A7385',      // Secondary text (used across many screens)
+    input: '#FFF7FA',      // Text input backgrounds
+    statusBar: 'dark-content' as 'dark-content' | 'light-content',
   },
   dark: {
     // 🌙 THESE ARE THE DARK MODE EQUIVALENTS 🌙
@@ -20,5 +23,8 @@ export const Colors = {
     primary: '#FF6B9D',    // Keep your signature pink in dark mode too!
     border: '#2C2C2C',     // Subtle dark border
     accent: '#F59E0B',     // Keep the secret dot color
+    muted: '#9CA3AF',      // Secondary text
+    input: '#2A2A2A',      // Text input backgrounds
+    statusBar: 'light-content' as 'dark-content' | 'light-content',
   },
 };

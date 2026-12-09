@@ -13,8 +13,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../../contexts/ThemeContext';
-import Icon from 'react-native-vector-icons/Ionicons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
 import { FaithApiService, BibleVerse } from './services/faithApi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -272,7 +272,7 @@ export default function BibleScreen() {
         ) : isSearching ? (
           searchResults.length > 0 ? renderSearchResults() : (
             <View style={styles.emptyContainer}>
-              <MaterialCommunityIcons name="bible" size={48} color={colors.muted} />
+              <MaterialCommunityIcons name="book-cross" size={48} color={colors.muted} />
               <Text style={[styles.emptyText, { color: colors.text }]}>No results found</Text>
               <Text style={[styles.emptySub, { color: colors.muted }]}>Try a different search term</Text>
             </View>
