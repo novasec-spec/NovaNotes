@@ -81,7 +81,9 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Prebuild native Android project
-        run: npx expo prebuild --platform android --no-install
+        # --clean regenerates android/ from app.json for the installed Expo SDK,
+        # so a stale committed native project can't break the build.
+        run: npx expo prebuild --platform android --clean --no-install
         env:
           EXPO_NO_TELEMETRY: 1
           EXPO_UPDATES_CHANNEL: production
@@ -121,6 +123,7 @@ jobs:
           path: android/app/build/outputs/apk/release/*.apk
 
       - name: Create GitHub release and upload APK
+        if: startsWith(github.ref, 'refs/tags/')
         uses: ncipollo/release-action@v1
         with:
           tag: ${{ github.ref_name }}
@@ -131,4 +134,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log release info
+        if: startsWith(github.ref, 'refs/tags/')
         run: echo "Created release ${{ github.ref_name }} and uploaded APK(s)."
