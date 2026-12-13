@@ -160,12 +160,25 @@ class AudioScanner {
         throw new Error('Media library permission required');
       }
 
-      // Get all audio assets
-      const media = await MediaLibrary.getAssetsAsync({
-        mediaType: ['audio'],
-        sortBy: ['title'],
-        first: 1000,
-      });
+      // Get all audio assets. Note: 'title' is NOT a valid sortBy key in
+      // expo-media-library (only default, creationTime, modificationTime,
+      // mediaType, width, height, duration) — passing it made every scan
+      // throw "Invalid sortBy key". We sort by name in JS below instead, and
+      // page through results so libraries over one page aren't truncated.
+      const assets: MediaLibrary.Asset[] = [];
+      let after: string | undefined;
+      for (;;) {
+        const page = await MediaLibrary.getAssetsAsync({
+          mediaType: MediaLibrary.MediaType.audio,
+          first: 500,
+          after,
+        });
+        assets.push(...page.assets);
+        if (!page.hasNextPage || !page.endCursor) break;
+        after = page.endCursor;
+      }
+      assets.sort((a, b) => (a.filename || '').localeCompare(b.filename || ''));
+      const media = { assets };
 
       // Build an albumId -> artwork map ONCE up front. The previous version
       // called MediaLibrary.getAlbumsAsync() (which lists every album on the
@@ -257,7 +270,9 @@ class AudioScanner {
       // Manually asking PermissionsAndroid for READ_EXTERNAL_STORAGE (as this
       // previously did) silently fails on modern Android, which is why the
       // scan never found anything and the screen looked stuck loading.
-      const { status, canAskAgain } = await MediaLibrary.requestPermissionsAsync();
+      // Ask for audio only: with no list, Android also asks for photos and
+      // videos, which a music scan doesn't need.
+      const { status, canAskAgain } = await MediaLibrary.requestPermissionsAsync(false, ['audio']);
 
       if (status === 'granted') return true;
 
@@ -1458,7 +1473,7 @@ export default function MoodMusicScreen() {
       if (!silent) {
         const message = error?.message === 'Media library permission required'
           ? 'Music access permission is required to scan your device.\nYou can also import songs manually.'
-          : 'Failed to scan device music.\nPlease check permissions and try again.';
+          : `Failed to scan device music.\n${error?.message ?? 'Please try again.'}`;
         Alert.alert('Scan Error', message, [{ text: 'OK' }]);
       }
       console.error('[MoodMusic] Scan error:', error);
@@ -1806,7 +1821,7 @@ export default function MoodMusicScreen() {
             {library.length} songs • {formatTotalDuration(library)}
           </Text>
         </View>
-        <TouchableOpacity onPress={scanDeviceMusic} style={styles.headerAction}>
+        <TouchableOpacity onPress={() => scanDeviceMusic()} style={styles.headerAction}>
           <Icon name="scan-outline" size={22} color="#FFF" />
         </TouchableOpacity>
         <TouchableOpacity onPress={importTrack} style={styles.headerAction}>
@@ -1906,7 +1921,7 @@ export default function MoodMusicScreen() {
               icon="musical-notes-outline"
               title={searchQuery ? 'No results found' : 'Your library is empty'}
               subtitle={searchQuery ? 'Try a different search' : 'Scan your device or import music'}
-              action={searchQuery ? undefined : scanDeviceMusic}
+              action={searchQuery ? undefined : () => scanDeviceMusic()}
               actionLabel={searchQuery ? undefined : 'Scan Device'}
             />
           ) : viewMode === 'grid' ? (
