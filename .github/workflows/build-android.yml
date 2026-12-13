@@ -95,9 +95,9 @@ jobs:
         working-directory: android
         run: |
           sed -i '/^org.gradle.jvmargs=/d;/^kotlin.daemon.jvmargs=/d;/^kotlin.compiler.execution.strategy=/d' gradle.properties
-          echo 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8' >> gradle.properties
-          echo 'kotlin.daemon.jvmargs=-Xmx2g' >> gradle.properties
-          cat gradle.properties | grep -E 'jvmargs'
+          # The generated file has no trailing newline: start on a fresh line.
+          printf '\norg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx2g\n' >> gradle.properties
+          grep -E '^(org.gradle|kotlin.daemon).jvmargs=' gradle.properties
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
